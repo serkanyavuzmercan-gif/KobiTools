@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "KobiPersonelTakip (app.py)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/KobiPersonelTakip/app.py",
+      "cwd": "${workspaceFolder}/KobiPersonelTakip",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ]
+}

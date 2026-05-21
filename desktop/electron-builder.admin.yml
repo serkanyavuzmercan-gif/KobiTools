@@ -1,0 +1,7 @@
+# Admin EXE: gömülü Node sunucusu (dist:dir / NSIS ile aynı hedef: resources/kobi-server.cjs)
+# afterPack: package.json (desktop) ve desktop-win7-admin/package.json — farklı kök dizinler için.
+win:
+  signAndEditExecutable: false
+extraResources:
+  - from: ../server/dist/bundle.cjs
+    to: kobi-server.cjs

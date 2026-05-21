@@ -1,0 +1,19 @@
+KobiTools — normal sürüm (Electron 33, Windows 10/11 x64)
+========================================================
+
+Klasör kökünden:
+
+  npm install
+
+Win-unpacked (taşınabilir klasör):
+  npm run dist:dir:user
+  npm run dist:dir:admin
+  veya ikisi: npm run dist:admin-user
+
+NSIS kurulum (.exe setup):
+  npm run dist:setup:user    → dist\setup-user\
+  npm run dist:setup:admin   → dist\setup-admin\  (önce server bundle derlenir)
+  veya ikisi: npm run dist:setup:all
+
+Tüm dört setup’ı (normal user+admin, Win7 user+admin) üst dizinde:
+  build-all-setups.cmd

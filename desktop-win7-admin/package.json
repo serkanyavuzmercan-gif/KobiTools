@@ -1,0 +1,62 @@
+{
+  "name": "kobi-tools-desktop-admin-win7",
+  "version": "1.4.7",
+  "private": true,
+  "main": "electron/main.cjs",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dist:dir": "cd ..\\server && npm run build:bundle && cd ..\\desktop-win7-admin && set VITE_API_URL=http://localhost:4000&& set VITE_APP_VARIANT=admin&& set VITE_ADMIN_APP_KEY=kobi-admin-local-key&& vite build && electron-builder --win dir --x64 -c ..\\desktop\\electron-builder.admin.yml --config.productName=KobiTools-Admin-Win7 --config.executableName=KobiTools-Admin-Win7 --config.directories.output=dist && copy /Y electron\\tray-icon.png dist\\win-unpacked\\tray-icon.png >nul && copy /Y kobi-config.example.json dist\\win-unpacked\\kobi-config.example.json >nul && copy /Y ..\\server\\dist\\bundle.cjs dist\\win-unpacked\\resources\\kobi-server.cjs >nul",
+    "dist:setup": "cd ..\\server && npm run build:bundle && cd ..\\desktop-win7-admin && if exist dist\\setup rmdir /s /q dist\\setup && set ELECTRON_BUILDER_DISABLE_BUILD_CACHE=true&& set CSC_IDENTITY_AUTO_DISCOVERY=false&& set VITE_API_URL=http://localhost:4000&& set VITE_APP_VARIANT=admin&& set VITE_ADMIN_APP_KEY=kobi-admin-local-key&& vite build && electron-builder --win nsis --x64 -c ..\\desktop\\electron-builder.admin.yml --config.productName=KobiTools-Admin-Win7 --config.executableName=KobiTools-Admin-Win7 --config.directories.output=dist/setup"
+  },
+  "build": {
+    "appId": "com.kobitools.desktop.admin.win7",
+    "productName": "KobiTools-Admin-Win7",
+    "compression": "maximum",
+    "icon": "build/icon.png",
+    "afterPack": "../desktop/scripts/after-pack-win-icon.cjs",
+    "files": [
+      "dist/web/**/*",
+      "electron/**/*",
+      "package.json",
+      "node_modules/socket.io-client/**/*",
+      "node_modules/engine.io-client/**/*",
+      "node_modules/engine.io-parser/**/*",
+      "node_modules/socket.io-parser/**/*",
+      "node_modules/@socket.io/**/*",
+      "node_modules/debug/**/*",
+      "node_modules/ms/**/*",
+      "node_modules/ws/**/*",
+      "node_modules/xmlhttprequest-ssl/**/*"
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "signAndEditExecutable": false,
+      "target": "nsis"
+    },
+    "nsis": {
+      "include": "../desktop/build/installer.nsh",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico"
+    },
+    "extraFiles": [
+      {
+        "from": "kobi-config.example.json",
+        "to": "kobi-config.example.json"
+      }
+    ]
+  },
+  "dependencies": {
+    "axios": "^1.7.9",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "socket.io-client": "^4.8.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.3",
+    "electron": "22.3.27",
+    "electron-builder": "24.13.3",
+    "vite": "^5.4.10"
+  }
+}

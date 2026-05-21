@@ -1,0 +1,27 @@
+KobiTools User — Windows 7 uyumlu sürüm (Electron 22.3.27, x64)
+================================================================
+
+Kaynak kod: üst dizindeki ..\desktop klasörü (Vite root oraya işaret eder).
+Electron ana süreç dosyaları bu klasördeki electron\ altında tutulur; desktop\electron ile senkron tutulmalıdır.
+
+İlk kurulum:
+  npm install
+
+Paketlenmiş klasör (win-unpacked) oluşturma:
+  npm run dist:dir
+
+NSIS kurulum (.exe setup) oluşturma:
+  Önce ..\desktop içinde: npm run ensure:icon-ico  (build\icon.ico üretir; NSIS için gerekli)
+  Sonra bu klasörde: npm run dist:setup
+  veya proje kökünde: build-win7-setups.cmd
+
+Çıktı: dist\win-unpacked\KobiTools-User-Win7.exe  veya  dist\setup\KobiTools-User-Win7 Setup *.exe
+
+LAN (User baska PC, Admin baska PC):
+  User EXE'nin (veya kurulum klasorunun) yanina kobi-config.json koyun.
+  apiUrl, Admin makinesinin yerel ag IP'si olmali; localhost sadece ayni PC'de calisir.
+  Ornek: {"apiUrl": "http://192.168.1.10:4000", "userAppKey": "kobi-user-local-key"}
+  Sablon: ..\desktop\kobi-config.LAN.example.json
+  Admin PC'de Windows Guvenlik Duvari'nda TCP 4000 girisine izin verin (gerekirse).
+
+Not: Windows 7 için 64 bit (x64) sürümü hedeflenir. Güvenlik güncellemeleri ve .NET/Visual C++ çalışma zamanları gerekli olabilir.

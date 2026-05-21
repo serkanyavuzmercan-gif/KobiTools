@@ -1,0 +1,29 @@
+KobiTools Admin — Windows 7 uyumlu sürüm (Electron 22.3.27, x64)
+================================================================
+
+Kaynak kod: üst dizindeki ..\desktop klasörü (Vite root oraya işaret eder).
+Electron ana süreç dosyaları bu klasördeki electron\ altında tutulur; desktop\electron ile senkron tutulmalıdır.
+
+İlk kurulum:
+  npm install
+
+Paketlenmiş klasör (win-unpacked + sunucu bundle) oluşturma:
+  npm run dist:dir
+
+NSIS kurulum (.exe setup) oluşturma:
+  Önce ..\desktop içinde: npm run ensure:icon-ico  (build\icon.ico üretir; NSIS için gerekli)
+  Sonra bu klasörde: npm run dist:setup
+  veya proje kökünde: build-win7-setups.cmd
+
+Çıktı: dist\win-unpacked\KobiTools-Admin-Win7.exe  veya  dist\setup\KobiTools-Admin-Win7 Setup *.exe
+       dist\win-unpacked\resources\kobi-server.cjs
+
+Admin (bu makine):
+  kobi-config.json yoksa veya apiUrl bos ise uygulama bu bilgisayarin yerel ag IPv4 adresini
+  otomatik secer (http://<IP>:4000); gomulu sunucu ve arayuz ayni adrese baglanir.
+
+LAN (User baska PC):
+  Sunucu 0.0.0.0:4000 uzerinden dinler; User tarafinda kobi-config.json icinde
+  apiUrl = http://<Admin_PC_IP>:4000 olmalidir (Admin ile ayni IP). Guvenlik duvarinda TCP 4000.
+
+Not: Windows 7 için 64 bit (x64) sürümü hedeflenir. Güvenlik güncellemeleri ve .NET/Visual C++ çalışma zamanları gerekli olabilir.

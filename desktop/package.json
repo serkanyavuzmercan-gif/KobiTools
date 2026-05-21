@@ -1,0 +1,92 @@
+{
+  "name": "kobi-tools-desktop-client",
+  "version": "1.4.9",
+  "private": true,
+  "main": "electron/main.cjs",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:web": "vite",
+    "dev:web:admin": "set VITE_API_URL=http://localhost:4000&& set VITE_APP_VARIANT=admin&& set VITE_ADMIN_APP_KEY=kobi-admin-local-key&& vite",
+    "dev:web:user": "set VITE_API_URL=http://localhost:4000&& set VITE_APP_VARIANT=user&& set VITE_USER_APP_KEY=kobi-user-local-key&& vite",
+    "dev:admin": "set VITE_API_URL=http://localhost:4000&& set VITE_APP_VARIANT=admin&& set VITE_ADMIN_APP_KEY=kobi-admin-local-key&& vite",
+    "dev:user": "set VITE_API_URL=http://localhost:4000&& set VITE_APP_VARIANT=user&& set VITE_USER_APP_KEY=kobi-user-local-key&& vite",
+    "electron": "electron .",
+    "dev:desktop": "concurrently \"vite\" \"wait-on tcp:5173 && electron .\"",
+    "dev:desktop:web": "concurrently \"vite\" \"wait-on tcp:5173 && electron .\"",
+    "dev:desktop:admin": "concurrently \"set VITE_API_URL=http://localhost:4000&& set VITE_APP_VARIANT=admin&& set VITE_ADMIN_APP_KEY=kobi-admin-local-key&& vite --port 5173 --strictPort\" \"wait-on tcp:5173 && set VITE_APP_VARIANT=admin&& set VITE_DEV_SERVER_URL=http://localhost:5173&& electron .\"",
+    "dev:desktop:user": "concurrently \"set VITE_API_URL=http://localhost:4000&& set VITE_APP_VARIANT=user&& set VITE_USER_APP_KEY=kobi-user-local-key&& vite --port 5175 --strictPort\" \"wait-on tcp:5175 && set VITE_APP_VARIANT=user&& set VITE_DEV_SERVER_URL=http://localhost:5175&& electron .\"",
+    "dev:desktop:both": "concurrently -n admin-vite,user-vite,admin-el,user-el \"npm run dev:web:admin -- --port 5173 --strictPort\" \"npm run dev:web:user -- --port 5175 --strictPort\" \"wait-on tcp:5173 && set VITE_APP_VARIANT=admin&& set VITE_DEV_SERVER_URL=http://localhost:5173&& electron .\" \"wait-on tcp:5175 && set VITE_APP_VARIANT=user&& set VITE_DEV_SERVER_URL=http://localhost:5175&& electron .\"",
+    "dev:kill-ports": "node scripts/kill-dev-ports.cjs",
+    "dev:desktop:full": "npm run dev:kill-ports && concurrently -n server,admin-vite,user-vite,admin-el,user-el \"npm run dev --prefix ../server\" \"npm run dev:web:admin -- --port 5173 --strictPort\" \"npm run dev:web:user -- --port 5175 --strictPort\" \"wait-on tcp:4000 tcp:5173 && set VITE_APP_VARIANT=admin&& set VITE_DEV_SERVER_URL=http://localhost:5173&& electron .\" \"wait-on tcp:4000 tcp:5175 && set VITE_APP_VARIANT=user&& set VITE_DEV_SERVER_URL=http://localhost:5175&& electron .\"",
+    "build": "vite build",
+    "sync:brand-icons": "copy /Y build\\icon.png electron\\app-icon.png && copy /Y build\\icon.png electron\\tray-icon.png",
+    "ensure:icon-ico": "node scripts/ensure-icon-ico.cjs",
+    "dist": "vite build && electron-builder --win --x64",
+    "dist:dir": "vite build && electron-builder --win dir --x64",
+    "dist:dir:admin": "cd ..\\server && npm run build:bundle && cd ..\\desktop && set VITE_API_URL=http://localhost:4000&& set VITE_APP_VARIANT=admin&& set VITE_ADMIN_APP_KEY=kobi-admin-local-key&& vite build && electron-builder --win dir --x64 --config.productName=KobiTools-Admin --config.executableName=KobiTools-Admin --config.directories.output=dist/admin && copy /Y electron\\tray-icon.png dist\\admin\\win-unpacked\\tray-icon.png >nul && copy /Y kobi-config.example.json dist\\admin\\win-unpacked\\kobi-config.example.json >nul && copy /Y ..\\server\\dist\\bundle.cjs dist\\admin\\win-unpacked\\resources\\kobi-server.cjs >nul",
+    "dist:admin-user": "npm run dist:dir:user && npm run dist:dir:admin",
+    "dist:setup:user": "if exist dist\\setup-user rmdir /s /q dist\\setup-user && npm run ensure:icon-ico&& set ELECTRON_BUILDER_DISABLE_BUILD_CACHE=true&& set CSC_IDENTITY_AUTO_DISCOVERY=false&& set VITE_API_URL=http://localhost:4000&& set VITE_APP_VARIANT=user&& set VITE_USER_APP_KEY=kobi-user-local-key&& vite build && electron-builder --win nsis --x64 --config.productName=KobiTools-User --config.executableName=KobiTools-User --config.directories.output=dist/setup-user",
+    "dist:setup:admin": "cd ..\\server && npm run build:bundle && cd ..\\desktop && if exist dist\\setup-admin rmdir /s /q dist\\setup-admin && npm run ensure:icon-ico&& set ELECTRON_BUILDER_DISABLE_BUILD_CACHE=true&& set CSC_IDENTITY_AUTO_DISCOVERY=false&& set VITE_API_URL=http://localhost:4000&& set VITE_APP_VARIANT=admin&& set VITE_ADMIN_APP_KEY=kobi-admin-local-key&& vite build && electron-builder --win nsis --x64 -c electron-builder.admin.yml --config.productName=KobiTools-Admin --config.executableName=KobiTools-Admin --config.directories.output=dist/setup-admin",
+    "dist:setup:all": "npm run dist:setup:user && npm run dist:setup:admin",
+    "dist:portable:user": "npm run ensure:icon-ico&& set ELECTRON_BUILDER_DISABLE_BUILD_CACHE=true&& set CSC_IDENTITY_AUTO_DISCOVERY=false&& set VITE_API_URL=http://localhost:4000&& set VITE_APP_VARIANT=user&& set VITE_USER_APP_KEY=kobi-user-local-key&& vite build && electron-builder --win portable --x64 --config.productName=KobiTools-User --config.executableName=KobiTools-User --config.directories.output=dist/portable-user",
+    "dist:dir:user": "set VITE_API_URL=http://localhost:4000&& set VITE_APP_VARIANT=user&& set VITE_USER_APP_KEY=kobi-user-local-key&& vite build && electron-builder --win dir --x64 --config.productName=KobiTools-User --config.executableName=KobiTools-User --config.directories.output=dist/user && copy /Y electron\\tray-icon.png dist\\user\\win-unpacked\\tray-icon.png >nul && copy /Y kobi-config.example.json dist\\user\\win-unpacked\\kobi-config.example.json >nul",
+    "dist:combined-setup": "node scripts/build-combined-setup.cjs"
+  },
+  "build": {
+    "appId": "com.kobitools.desktop",
+    "productName": "KobiTools",
+    "compression": "normal",
+    "icon": "build/icon.png",
+    "files": [
+      "dist/web/**/*",
+      "electron/**/*",
+      "package.json",
+      "node_modules/socket.io-client/**/*",
+      "node_modules/engine.io-client/**/*",
+      "node_modules/engine.io-parser/**/*",
+      "node_modules/socket.io-parser/**/*",
+      "node_modules/@socket.io/**/*",
+      "node_modules/debug/**/*",
+      "node_modules/ms/**/*",
+      "node_modules/ws/**/*",
+      "node_modules/xmlhttprequest-ssl/**/*"
+    ],
+    "afterPack": "./scripts/after-pack-win-icon.cjs",
+    "win": {
+      "icon": "build/icon.png",
+      "signAndEditExecutable": false,
+      "target": "nsis"
+    },
+    "nsis": {
+      "include": "installer.nsh",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "unicode": true,
+      "warningsAsErrors": false
+    },
+    "extraFiles": [
+      {
+        "from": "kobi-config.example.json",
+        "to": "kobi-config.example.json"
+      }
+    ]
+  },
+  "dependencies": {
+    "axios": "^1.7.9",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "socket.io-client": "^4.8.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.3",
+    "concurrently": "^9.1.0",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "png-to-ico": "^3.0.1",
+    "rcedit": "^5.0.2",
+    "vite": "^5.4.10",
+    "wait-on": "^8.0.1"
+  }
+}

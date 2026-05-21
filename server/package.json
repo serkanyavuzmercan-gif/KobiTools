@@ -1,0 +1,21 @@
+{
+  "name": "mercan-desktop-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node src/index.js",
+    "start": "node src/index.js",
+    "build:bundle": "esbuild src/index.js --bundle --platform=node --format=cjs --outfile=dist/bundle.cjs --legal-comments=none",
+    "build:exe": "npm run build:bundle && pkg dist/bundle.cjs --targets node18-win-x64 --output dist/KobiServer"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.27.4",
+    "pkg": "^5.8.1"
+  }
+}

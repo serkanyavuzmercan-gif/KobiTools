@@ -1,0 +1,15 @@
+{
+  "program": "YemekListe",
+  "versiyon": 2,
+  "yil": 2026,
+  "ay": 4,
+  "gunler": [
+    {
+      "gun": 1,
+      "yemek1": "kuru fasulye",
+      "yemek2": "pilav",
+      "yemek3": "cacık",
+      "yemek4": "kazandibi"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+NSIS kurulum paketleri (Windows installer .exe)
+==============================================
+
+Yalnızca normal (Electron 33) User + Admin setup:
+  ..\build-normal-setups.cmd
+  veya: npm run dist:setup:user   ve   npm run dist:setup:admin
+  veya: npm run dist:setup:all
+
+Çıktı klasörleri:
+  dist\setup-user\   — KobiTools User Setup *.exe
+  dist\setup-admin\  — KobiTools Admin Setup *.exe (içinde resources\kobi-server.cjs)
+
+Dört setup birden (normal + Win7): proje kökünde ..\build-all-setups.cmd
+
+Marka ikonu: build\icon.png (kare, tercihen 256x256) kaynak kabul edilir; electron\app-icon.png
+ve electron\tray-icon.png ile aynı olmalıdır (npm run sync:brand-icons).
+
+EXE / kurulum ikonu: derlemede scripts\after-pack-win-icon.cjs PNG’yi .ico’ya çevirip rcedit ile
+EXE’ye yazar (Electron varsayılan ikonunu böyle değiştiririz). win.signAndEditExecutable=false
+(winCodeSign/sembolik bağlantı sorunlarından kaçınmak için).
+
+Not: NSIS ortam değişkenleri dist:setup* script’lerinde ayarlanır
+(ELECTRON_BUILDER_DISABLE_BUILD_CACHE, CSC_IDENTITY_AUTO_DISCOVERY) — bazı Windows
+kurulumlarında imza aracı önbelleği (winCodeSign) sembolik bağlantı hatası vermeden derler.
+
+Windows 7: Bu normal (Electron 33) kurulumlar Win7’de desteklenmez; Chromium Win7’yi kesmiştir.
+Win7 makineler için üst dizindeki build-win7-setups.cmd ile KobiTools-*-Win7 Setup üretin.
+Normal User setup Win10/11 hedeflidir; Win7’de yalnızca Win7 sürümünü kullanın.

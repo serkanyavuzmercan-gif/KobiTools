@@ -1,0 +1,50 @@
+# Bagimliliklar
+node_modules/
+
+# Derleme ciktilari
+server/dist/
+desktop/dist/
+desktop-win7-user/dist/
+desktop-win7-admin/dist/
+**/dist/
+kobitools-build/
+
+# Sunucu kalici veri (canli kurulum)
+**/kobisave/
+
+# Diger MercanYazilim projeleri (bu depo yalnizca KobiTools Electron)
+/KobiPersonelTakip/
+/kobibildirim/
+/kobichat/
+/Kobitools/
+/lan-chat/
+/parmakizi_okuyucu/
+/gorsel_indirici/
+/YemekListe/
+/zk_mysql_sync/
+/Softros Messenger/
+/Yeni klasör/
+/Yeni klasör*/
+
+# Python / .NET yerel araclari
+**/.tools/
+**/__pycache__/
+**/bin/
+**/obj/
+
+# Log ve OS
+*.log
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# IDE (istege bagli yerel ayar)
+.vscode/*
+!.vscode/launch.json
+
+# Gecici / buyuk kurulum artefaktlari
+*.exe
+*.rar
+*.zip
+*.blockmap
+!desktop/build/icon.ico
