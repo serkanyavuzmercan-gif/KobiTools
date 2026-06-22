@@ -26,6 +26,27 @@ kobitools-build/
 /Yeni klasör/
 /Yeni klasör*/
 
+# PassFort (Python / PyInstaller)
+MercanSoftware/PassFort/.venv/
+MercanSoftware/PassFort/build/
+MercanSoftware/PassFort/dist/
+MercanSoftware/PassFort/*.spec
+MercanSoftware/PassFort/tools/rcedit-x64.exe
+
+# FinFlow (Python / PyInstaller)
+MercanSoftware/FinFlow/.venv/
+MercanSoftware/FinFlow/build/
+MercanSoftware/FinFlow/dist/
+MercanSoftware/FinFlow/*.spec
+MercanSoftware/FinFlow/finans.db
+
+# MikRapor / MizanAnaliz (Python / PyInstaller)
+MercanSoftware/MizanAnaliz/.venv/
+MercanSoftware/MizanAnaliz/build/
+MercanSoftware/MizanAnaliz/dist/
+MercanSoftware/MizanAnaliz/__pycache__/
+MercanSoftware/MizanAnaliz/**/__pycache__/
+
 # Python / .NET yerel araclari
 **/.tools/
 **/__pycache__/
@@ -41,6 +62,15 @@ Desktop.ini
 # IDE (istege bagli yerel ayar)
 .vscode/*
 !.vscode/launch.json
+
+# Unity (PneumaticBall)
+PneumaticBall/[Ll]ibrary/
+PneumaticBall/[Tt]emp/
+PneumaticBall/[Oo]bj/
+PneumaticBall/[Bb]uild/
+PneumaticBall/[Bb]uilds/
+PneumaticBall/[Ll]ogs/
+PneumaticBall/[Uu]ser[Ss]ettings/
 
 # Gecici / buyuk kurulum artefaktlari
 *.exe

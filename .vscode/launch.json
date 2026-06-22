@@ -2,6 +2,26 @@
   "version": "0.2.0",
   "configurations": [
     {
+      "name": "MikRapor (dev)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/MercanSoftware/MizanAnaliz/main.py",
+      "cwd": "${workspaceFolder}/MercanSoftware/MizanAnaliz",
+      "python": "${workspaceFolder}/MercanSoftware/MizanAnaliz/.venv/Scripts/python.exe",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "FinFlow (dev)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/MercanSoftware/FinFlow/main.py",
+      "cwd": "${workspaceFolder}/MercanSoftware/FinFlow",
+      "python": "${workspaceFolder}/MercanSoftware/FinFlow/.venv/Scripts/python.exe",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
       "name": "KobiPersonelTakip (app.py)",
       "type": "debugpy",
       "request": "launch",
